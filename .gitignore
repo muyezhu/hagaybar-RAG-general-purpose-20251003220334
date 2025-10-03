@@ -105,8 +105,8 @@ outputs/
 *.faiss
 *.index
 
-# Entire test suite (excluded by request)
-tests/
+# Entire test suite (previously excluded)
+# Include tests so that CI can run unit tests
 
 ###############################################################################
 #  End                                                                        #
