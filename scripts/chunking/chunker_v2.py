@@ -76,17 +76,41 @@ class BaseChunker:
         # e.g., "split_on_headings", "split_on_blank_lines", etc.
         # These would operate on text_content assuming it's full document text.
 
+        elif rule.split_strategy == "split_on_rows":
+            row_chunks = self._split_on_rows(
+                doc_id=doc_id,
+                text_content=text_content,
+                doc_meta=doc_meta,
+            )
+            chunks.extend(row_chunks)
+
         else:
             # For other strategies, a generic text splitting mechanism is needed.
             # This is out of scope for the current task.
-            # A simple fallback might be:
-            # chunks.append(
-            #     Chunk(doc_id=doc_id, text=text_content, meta=doc_meta)
-            # )
-            # Currently, returns empty list if strategy is not 'by_slide'.
-            # This should be addressed when implementing other strategies.
             # Placeholder for unknown/unimplemented strategies:
-            # This makes it clear if called with an unexpected strategy.
             pass  # Or raise NotImplementedError for unhandled strategies
+
+        return chunks
+
+    def _split_on_rows(
+        self,
+        doc_id: str,
+        text_content: str,
+        doc_meta: dict[str, Any],
+    ) -> list[Chunk]:
+        """Split newline-delimited tabular data into row chunks."""
+
+        rows = [row for row in text_content.splitlines() if row.strip()]
+        chunks: list[Chunk] = []
+
+        for index, row_text in enumerate(rows, start=1):
+            chunk_meta = doc_meta.copy()
+            chunk_meta.update(
+                {
+                    "split_strategy": "split_on_rows",
+                    "row_number": index,
+                }
+            )
+            chunks.append(Chunk(doc_id=doc_id, text=row_text, meta=chunk_meta))
 
         return chunks
