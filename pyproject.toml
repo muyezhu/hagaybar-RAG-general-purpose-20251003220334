@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "rag-pipeline"
+version = "0.1.0"
+description = ""
+authors = ["Jules <jules@example.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.9"
+python-docx = ">=1.0.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.0"
+pytest-cov = "^4.0"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
